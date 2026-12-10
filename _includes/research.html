@@ -1,6 +1,6 @@
 <!-- The joke questionnaire. It shows under any essay that has "survey: true" at the top of its file.
      Nothing is sent or saved anywhere; the email and password boxes cannot be typed in. -->
-<section id="research" hidden aria-live="polite" style="text-align: center; font-size: 16px; color: #1E1D1B">
+<section id="research" aria-live="polite" style="text-align: center; font-size: 16px; color: #1E1D1B">
 <style>
 #research button { font: inherit; color: inherit; cursor: pointer }
 #research .link { padding: 4px; border: 0; background: none; color: #2B4C7E; text-decoration: underline; text-underline-offset: 4px }
@@ -20,7 +20,6 @@
 (function () {
   var box = document.getElementById('research');
   if (!box) return;
-  box.hidden = false;
   var style = box.querySelector('style').outerHTML;
   var questions = [
     { text: 'From 1-10, how well do you feel after reading this essay?' },
