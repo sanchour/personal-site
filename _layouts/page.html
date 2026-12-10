@@ -28,16 +28,16 @@ a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background: #FBF8EE; color: #1E1D1B; font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 1.6; box-sizing: border-box; padding: 56px 24px 48px">
-<div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
-
+<div style="min-height: 100vh; background: #FBF8EE; color: #1E1D1B; font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 1.6; box-sizing: border-box; padding: 64px 24px 48px">
 <div style="font-family: 'Literata', Georgia, serif; font-size: 16px; color: #1E1D1B">
 <a href="/index.html" style="position: fixed; top: 24px; left: 28px; z-index: 5; font-size: 17px; line-height: 1; color: #1E1D1B; text-decoration: none">← home</a>
 </div>
 
+<div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+
 {% assign words = content | strip %}
 {% if page.heading %}
-<section style="display: flex; flex-direction: column; gap: 16px">
+<section style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px">
 <h1 style="margin: 0; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.015em">{{ page.heading | escape }}</h1>
 {% if words != "" %}<div class="prose"{% if page.list_posts %} id="writing-intro"{% endif %}>
 {{ words }}
