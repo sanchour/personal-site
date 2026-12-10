@@ -1,0 +1,10 @@
+permalink: /writing/:title/
+timezone: Europe/Amsterdam
+exclude:
+  - README.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: essay
