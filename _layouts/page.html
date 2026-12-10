@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: page.heading | escape }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8EE}
+a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#1A3358}
+</style>
+<style>
+@media (max-width: 720px) {
+  [style*="repeat(3"], [style*="repeat(4"] { grid-template-columns: minmax(0, 1fr) !important; }
+  h1 { font-size: 48px !important; }
+  h2 { font-size: 28px !important; }
+  header { margin-right: 0 !important; }
+  #slop-toggle { top: 16px !important; right: 16px !important; }
+}
+</style>
+<style>
+.prose > * { margin: 0 }
+.prose > * + * { margin-top: 1.6em }
+.prose h2 { font-size: 26px; font-weight: 400; line-height: 1.3 }
+.prose img { max-width: 100%; height: auto }
+#writing-intro a { color: inherit }
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FBF8EE; color: #1E1D1B; font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 1.6; box-sizing: border-box; padding: 56px 24px 48px">
+<div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+
+<div style="font-family: 'Literata', Georgia, serif; font-size: 16px; color: #1E1D1B">
+<a href="/index.html" style="position: fixed; top: 24px; left: 28px; z-index: 5; font-size: 17px; line-height: 1; color: #1E1D1B; text-decoration: none">← home</a>
+</div>
+
+{% assign words = content | strip %}
+{% if page.heading %}
+<section style="display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 48px; line-height: 1.1; font-weight: 400; letter-spacing: -0.015em">{{ page.heading | escape }}</h1>
+{% if words != "" %}<div class="prose"{% if page.list_posts %} id="writing-intro"{% endif %}>
+{{ words }}
+</div>{% endif %}
+</section>
+{% endif %}
+
+{% for project in page.projects %}
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid rgba(30, 29, 27, 0.12)">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 400">{{ project.name | escape }}</h2>
+<span style="font-size: 15px; color: #5E5A53">{{ project.date | escape }}</span>
+</div>
+{% if project.description %}<p style="margin: 0">{{ project.description | escape }}</p>{% endif %}
+{% if project.note %}<p style="margin: 0; font-size: 17px; font-style: italic; color: #5E5A53">{{ project.note | escape }}</p>{% endif %}
+{% if project.link_text %}<a href="{{ project.link | default: '#' | escape }}" style="font-size: 17px">{{ project.link_text | escape }}</a>{% endif %}
+</section>
+{% endfor %}
+
+{% if page.links %}
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(30, 29, 27, 0.12)">
+{% for item in page.links %}
+<a href="{{ item.url | default: '#' | escape }}" style="display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-top: 1px solid rgba(30, 29, 27, 0.12); color: #1E1D1B; text-decoration: none">
+<span>{{ item.label | escape }}</span>
+<span style="color: #2B4C7E">{{ item.text | escape }}</span>
+</a>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if page.interests %}
+<ul aria-label="My interests" style="list-style: none; margin: 0; padding: 0; font-size: clamp(34px, 8vw, 52px); line-height: 1.2; border-bottom: 1px solid rgba(30, 29, 27, 0.12)">
+{% for interest in page.interests %}
+<li style="padding: 14px 0; border-top: 1px solid rgba(30, 29, 27, 0.12)">{{ interest | escape }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if page.list_posts %}
+<section style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(30, 29, 27, 0.12)">
+{% for post in site.posts %}
+<a href="{{ post.url }}" style="display: flex; justify-content: space-between; gap: 24px; padding: 12px 0; border-top: 1px solid rgba(30, 29, 27, 0.12); color: #1E1D1B; text-decoration: none"><span>{{ post.title | escape }}</span><span style="font-size: 15px; color: #5E5A53; white-space: nowrap; padding-top: 3px">{{ post.date | date: "%b %Y" | downcase }}</span></a>
+{% else %}
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid rgba(30, 29, 27, 0.12); color: #5E5A53">nothing here yet.</p>
+{% endfor %}
+</section>
+{% endif %}
+
+<footer style="padding-top: 20px; border-top: 1px solid rgba(30, 29, 27, 0.12); font-family: 'Literata', Georgia, serif; font-size: 15px; background: #FBF8EE">
+<nav aria-label="All pages" style="display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; row-gap: 6px">
+<a href="/writing.html" style="color: #5E5A53; text-decoration: none">writing</a>
+<a href="/made.html" style="color: #5E5A53; text-decoration: none">things I made</a>
+<a href="/languages.html" style="color: #5E5A53; text-decoration: none">languages</a>
+<a href="/shelf.html" style="color: #5E5A53; text-decoration: none">shelf</a>
+<a href="/about.html" style="color: #5E5A53; text-decoration: none">about me</a>
+<a href="/contact.html" style="color: #5E5A53; text-decoration: none">contact</a>
+</nav>
+</footer>
+
+</div>
+</div>
+
+<script data-goatcounter="https://sanchour.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

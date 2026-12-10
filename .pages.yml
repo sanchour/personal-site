@@ -1,0 +1,136 @@
+# What you can edit at app.pagescms.org. The home page (index.html) is edited by design, not here.
+media: images
+settings:
+  content:
+    merge: true
+content:
+- name: essays
+  label: essays
+  type: collection
+  path: _posts
+  filename: '{year}-{month}-{day}-{primary}.md'
+  view:
+    primary: title
+  fields:
+  - name: title
+    label: title
+    type: string
+    required: true
+  - &id002
+    name: body
+    label: your words
+    type: rich-text
+- name: writing
+  label: writing page
+  type: file
+  path: writing.md
+  fields:
+  - &id001
+    name: heading
+    label: big title
+    type: string
+  - name: body
+    label: text above your essays
+    type: rich-text
+- name: about
+  label: about me
+  type: file
+  path: about.md
+  fields:
+  - *id001
+  - *id002
+- name: languages
+  label: languages
+  type: file
+  path: languages.md
+  fields:
+  - *id001
+  - *id002
+- name: shelf
+  label: shelf
+  type: file
+  path: shelf.md
+  fields:
+  - *id001
+  - *id002
+- name: made
+  label: things I made
+  type: file
+  path: made.md
+  fields:
+  - *id001
+  - name: body
+    label: intro
+    type: rich-text
+  - name: projects
+    label: projects
+    type: object
+    list: true
+    fields:
+    - name: name
+      label: name
+      type: string
+    - name: date
+      label: date
+      type: string
+    - name: description
+      label: description
+      type: text
+    - name: note
+      label: small italic line
+      type: string
+    - name: link_text
+      label: link text
+      type: string
+    - name: link
+      label: link address
+      type: string
+- name: contact
+  label: contact
+  type: file
+  path: contact.md
+  fields:
+  - *id001
+  - *id002
+  - name: links
+    label: links
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: left side
+      type: string
+    - name: text
+      label: right side
+      type: string
+    - name: url
+      label: link address (https:// or mailto:)
+      type: string
+- name: interests
+  label: interests list
+  type: file
+  path: interests.md
+  fields:
+  - name: interests
+    label: interests
+    type: string
+    list: true
+- name: warning
+  label: warning page
+  type: file
+  path: warning.md
+  fields:
+  - *id002
+- name: new-pages
+  label: new pages
+  type: collection
+  path: pages
+  filename: '{primary}.md'
+  view:
+    primary: heading
+  fields:
+  - name: heading
+    label: big title
+    type: string
+    required: true
+  - *id002

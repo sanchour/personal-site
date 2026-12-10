@@ -1,7 +1,15 @@
 timezone: Europe/Amsterdam
 exclude:
   - README.md
+kramdown:
+  # keep quotes exactly as typed
+  smart_quotes: apos,apos,quot,quot
 defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
   - scope:
       path: ""
       type: posts
