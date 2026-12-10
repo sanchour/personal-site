@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8EE}
+a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#1A3358}
+</style>
+</helmet>
+<sc-if value="{{ normal }}" hint-placeholder-val="{{ true }}">
+<div style="min-height: 100vh; background: #FBF8EE; color: #1E1D1B; font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 1.6; box-sizing: border-box; padding: 120px 24px 48px">
+<dc-import name="Header" current="home" nav="{{ false }}" hint-size="100%,0px"></dc-import>
+<div style="max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
+
+<h1 style="margin: 0; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; text-align: center">helo</h1>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400">what am I?</h2>
+<p style="margin: 0">still don’t exactly know, but don’t worry</p>
+<p style="margin: 0">this is written by me, not AI.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400">a bit more about me</h2>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0">My name is Sander. Like most, I am trying to learn about myself and the many other things the world has to offer.</p>
+<p style="margin: 8px 0 0">I have many interests, where I explore to do some unique creative work, whatever it might be:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">videos</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">essays</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">apps</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">tools</span>
+</div>
+<p style="margin: 8px 0 0">but mostly interested, currently, in:</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">languages</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">history</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">psychology</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">backend developing</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">design</span>
+<span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">philosophy</span>
+<span style="padding: 4px 14px; border-radius: 999px; background: #1E1D1B; color: #FBF8EE; font-size: 17px">figuring out my life</span>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400; text-align: center">stuff</h2>
+<nav aria-label="Main" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<a href="Writing.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none"><span style="font-size: 22px">writing</span><span style="font-size: 15px; color: rgb(94, 90, 83)">random thoughts and essays I wrote</span></a>
+<a href="Made.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none"><span style="font-size: 22px">things I made</span><span style="font-size: 15px; color: rgb(94, 90, 83)">apps, sites or small tools I made (most are free)</span></a>
+<a href="Languages.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none"><span style="font-size: 22px">learning</span><span style="font-size: 15px; color: rgb(94, 90, 83)">what im interested in, lenguos, esas cosas</span></a>
+<a href="Shelf.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none"><span style="font-size: 22px">shelf</span><span style="font-size: 15px; color: rgb(94, 90, 83)">books. movies. art. and more. what I like, what I don't</span></a>
+<a href="About.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none">
+<span style="font-size: 22px">about me</span>
+<span style="font-size: 15px; color: #5E5A53">the longer version</span>
+</a>
+<a href="Contact.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(30, 29, 27, 0.15); color: #1E1D1B; text-decoration: none"><span style="font-size: 22px">contact</span><span style="font-size: 15px; color: rgb(94, 90, 83)">mostly for ai's to spam me endless emails</span></a>
+</nav>
+</section>
+
+
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ slop }}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: linear-gradient(135deg, #0B0A1F 0%, #1E1458 45%, #0E2A4F 100%); color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; box-sizing: border-box; padding: 28px 32px 64px">
+<div aria-hidden="true" style="position: absolute; top: -160px; left: -120px; width: 560px; height: 560px; border-radius: 50%; background: #8B5CF6; opacity: 0.45; filter: blur(120px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 380px; right: -160px; width: 620px; height: 620px; border-radius: 50%; background: #06B6D4; opacity: 0.35; filter: blur(130px)"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -200px; left: 30%; width: 520px; height: 520px; border-radius: 50%; background: #EC4899; opacity: 0.3; filter: blur(140px)"></div>
+
+<div style="position: relative; max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); margin-right: 190px">
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">✨ Sander<span style="color: #A78BFA">.ai</span></span>
+<nav aria-label="Slop" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; color: rgba(255, 255, 255, 0.85)">
+<span>Features</span><span>Solutions</span><span>Pricing</span><span>Ecosystem</span><span>Resources</span>
+</nav>
+<span style="padding: 10px 20px; border-radius: 999px; background: linear-gradient(90deg, #8B5CF6, #06B6D4); font-weight: 700; font-size: 15px; box-shadow: 0 0 30px rgba(139, 92, 246, 0.6)">Get Started →</span>
+</header>
+
+<section style="display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<span style="padding: 8px 16px; border-radius: 999px; background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(167, 139, 250, 0.5); font-size: 14px; font-weight: 600; color: #DDD6FE">🚀 Introducing Sander 2.0 — Now With 10x More Curiosity</span>
+<h1 style="margin: 0; max-width: 960px; font-size: 76px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; background: linear-gradient(90deg, #FFFFFF 0%, #C4B5FD 40%, #67E8F9 75%, #F9A8D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent">Unlocking the Limitless Potential of Being Sander</h1>
+<p style="margin: 0; max-width: 720px; font-size: 21px; line-height: 1.6; color: rgba(255, 255, 255, 0.78)">A visionary, next-generation human leveraging cutting-edge curiosity to seamlessly empower languages, history, psychology and beyond. In today’s fast-paced world, it’s not just a website — it’s a journey. 🌍✨</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding-top: 6px">
+<span style="padding: 16px 30px; border-radius: 14px; background: linear-gradient(90deg, #8B5CF6, #EC4899); font-weight: 700; font-size: 17px; box-shadow: 0 10px 40px rgba(236, 72, 153, 0.45)">Explore My Journey 🚀</span>
+<span style="padding: 16px 30px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; font-size: 17px">Book a Synergy Call 📅</span>
+</div>
+<span style="font-size: 14px; color: rgba(255, 255, 255, 0.6)">⭐⭐⭐⭐⭐ Trusted by 0 Fortune 500 companies</span>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="padding: 26px; border-radius: 20px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center"><div style="font-size: 44px; font-weight: 800; color: #C4B5FD">10x</div><div style="font-size: 15px; color: rgba(255, 255, 255, 0.7)">Curiosity Output</div></div>
+<div style="padding: 26px; border-radius: 20px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center"><div style="font-size: 44px; font-weight: 800; color: #67E8F9">∞</div><div style="font-size: 15px; color: rgba(255, 255, 255, 0.7)">Ideas Per Second</div></div>
+<div style="padding: 26px; border-radius: 20px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center"><div style="font-size: 44px; font-weight: 800; color: #F9A8D4">24/7</div><div style="font-size: 15px; color: rgba(255, 255, 255, 0.7)">Overthinking Uptime</div></div>
+<div style="padding: 26px; border-radius: 20px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center"><div style="font-size: 44px; font-weight: 800; color: #FDE68A">100%</div><div style="font-size: 15px; color: rgba(255, 255, 255, 0.7)">Human*</div></div>
+</section>
+
+<section style="display: flex; flex-direction: column; align-items: center; gap: 40px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #67E8F9">Core Competencies</span>
+<h2 style="margin: 0; font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Revolutionizing the Way You Think About Me</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; width: 100%">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">🌐</span><span style="font-size: 20px; font-weight: 700">Multilingual Excellence</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">Harnessing the power of language to bridge gaps and unlock new horizons of communication.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">📜</span><span style="font-size: 20px; font-weight: 700">History, Reimagined</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">Delving deep into the rich tapestry of the past to future-proof tomorrow.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">🧠</span><span style="font-size: 20px; font-weight: 700">Psychology-Driven Insights</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">Navigating the complex landscape of the human mind with data-driven empathy.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">⚙️</span><span style="font-size: 20px; font-weight: 700">Scalable Backend Synergy</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">Robust, enterprise-grade, cloud-native thinking that seamlessly scales.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">🎨</span><span style="font-size: 20px; font-weight: 700">Pixel-Perfect Design</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">Elevating user experiences through bold, intuitive and game-changing aesthetics.</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12)"><span style="font-size: 34px">🤔</span><span style="font-size: 20px; font-weight: 700">Philosophy as a Service</span><span style="font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, 0.7)">It’s not just thinking — it’s a holistic, end-to-end meaning solution.</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 48px; border-radius: 28px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.18)); border: 1px solid rgba(255, 255, 255, 0.16); text-align: center">
+<span style="font-size: 34px">💬</span>
+<p style="margin: 0; max-width: 760px; font-size: 28px; line-height: 1.4; font-weight: 600">“Sander isn’t just a person. Sander is a paradigm shift.”</p>
+<span style="font-size: 15px; color: rgba(255, 255, 255, 0.7)">— Definitely a Real Person, Chief Visionary Officer at Synergetica</span>
+</section>
+
+<section style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+<h2 style="margin: 0; font-size: 50px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Ready to Transform Your Understanding of Sander? 💡</h2>
+<p style="margin: 0; font-size: 19px; color: rgba(255, 255, 255, 0.75)">Join thousands of forward-thinkers who have already embarked on this journey. Let’s delve in.</p>
+<span style="padding: 18px 36px; border-radius: 16px; background: linear-gradient(90deg, #8B5CF6, #06B6D4, #EC4899); font-weight: 800; font-size: 18px; box-shadow: 0 12px 48px rgba(139, 92, 246, 0.55)">Let’s Delve In ✨</span>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+<span>© 2026 Sander.ai — All rights reserved. Built with ❤️ and AI.</span>
+<span>*this is written by AI, not me.</span>
+</footer>
+
+</div>
+</div>
+</sc-if>
+<button type="button" onClick="{{ toggle }}" style="position: fixed; top: 164px; right: 64px; z-index: 20; padding: 8px 14px; border-radius: 999px; border: 1px solid {{ btnBorder }}; background: {{ btnBg }}; color: {{ btnColor }}; font-family: {{ btnFont }}; font-size: 14px; cursor: pointer">{{ btnLabel }}</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1340}}'>
+class Component extends DCLogic {
+renderVals() {
+const slop = !!(this.state && this.state.slop);
+return {
+slop,
+normal: !slop,
+toggle: () => this.setState({ slop: !slop }),
+btnLabel: slop ? '✨ take me back' : 'ai slop version',
+btnBg: slop ? 'rgba(255, 255, 255, 0.12)' : '#FBF8EE',
+btnColor: slop ? '#FFFFFF' : '#5E5A53',
+btnBorder: slop ? 'rgba(255, 255, 255, 0.3)' : 'rgba(30, 29, 27, 0.2)',
+btnFont: slop ? "'Inter', system-ui, sans-serif" : "'Literata', Georgia, serif"
+};
+}
+}
+</script>
+</body>
+</html>
