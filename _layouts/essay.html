@@ -43,6 +43,8 @@ a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{
 </div>
 </article>
 
+{% if page.survey %}{% include research.html %}{% endif %}
+
 <footer style="padding-top: 20px; border-top: 1px solid rgba(30, 29, 27, 0.12); font-family: 'Literata', Georgia, serif; font-size: 15px; background: #FBF8EE">
 <nav aria-label="All pages" style="display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; row-gap: 6px">
 <a href="/writing.html" style="color: #5E5A53; text-decoration: none">writing</a>

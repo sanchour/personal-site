@@ -1,5 +1,6 @@
 ---
 title: Chongqing China
+survey: true
 ---
 wow, chongqing china guys  
   

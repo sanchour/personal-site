@@ -1,0 +1,76 @@
+<!-- The joke questionnaire. It shows under any essay that has "survey: true" at the top of its file.
+     Nothing is sent or saved anywhere; the email and password boxes cannot be typed in. -->
+<section id="research" hidden aria-live="polite" style="text-align: center; font-size: 16px; color: #1E1D1B">
+<style>
+#research button { font: inherit; color: inherit; cursor: pointer }
+#research .link { padding: 4px; border: 0; background: none; color: #2B4C7E; text-decoration: underline; text-underline-offset: 4px }
+#research fieldset { margin: 36px 0 0; padding: 0; border: 0; min-width: 0 }
+#research legend { margin: 0 auto 12px; padding: 0; line-height: 1.5 }
+#research .scale { display: flex; justify-content: center; gap: 4px }
+#research .scale label { position: relative; flex: 1; max-width: 42px; cursor: pointer }
+#research .scale input { position: absolute; opacity: 0; width: 1px; height: 1px }
+#research .scale span { display: block; padding: 8px 0; border: 1px solid rgba(30, 29, 27, 0.2); border-radius: 8px; font-size: 15px }
+#research .scale input:checked + span { background: #1E1D1B; border-color: #1E1D1B; color: #FBF8EE }
+#research .scale input:focus-visible + span { outline: 2px solid #2B4C7E; outline-offset: 2px }
+#research .box { display: block; width: 100%; max-width: 280px; margin: 10px auto 0; padding: 10px 14px; box-sizing: border-box; font: inherit; border: 1px solid rgba(30, 29, 27, 0.25); border-radius: 8px; background: #FFFDF6; cursor: text }
+</style>
+<button type="button" class="link" data-start>research: how do you feel about this essay?</button>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('research');
+  if (!box) return;
+  box.hidden = false;
+  var style = box.querySelector('style').outerHTML;
+  var questions = [
+    { text: 'From 1-10, how well do you feel after reading this essay?' },
+    { text: 'From 10-1, how bad do you feel having read this?', reverse: true },
+    { text: 'Choose from 1-10 how much you agree with this statement: I feel fine after reading this' },
+    { text: 'Choose “7” to confirm you’re paying attention', skip: 7 },
+    { text: 'what?' }
+  ];
+  function show(html) {
+    box.innerHTML = style + html;
+    box.scrollIntoView({ block: 'nearest' });
+  }
+  function scale(q, i) {
+    var numbers = [];
+    for (var n = 1; n <= 10; n++) if (n !== q.skip) numbers.push(n);
+    if (q.reverse) numbers.reverse();
+    return '<fieldset><legend>' + q.text + '</legend><div class="scale">' + numbers.map(function (n) {
+      return '<label><input type="radio" name="q' + i + '" value="' + n + '"><span>' + n + '</span></label>';
+    }).join('') + '</div></fieldset>';
+  }
+  box.querySelector('[data-start]').addEventListener('click', function () {
+    var title = this.textContent;
+    show('<p style="margin: 0">' + title + '</p>' + questions.map(scale).join(''));
+    var done = false;
+    box.onchange = function () {
+      if (done || box.querySelectorAll('input:checked').length < questions.length) return;
+      done = true;
+      box.onchange = null;
+      setTimeout(calculate, 700);
+    };
+  });
+  function calculate() {
+    show('<p style="margin: 0">calculating results...</p>');
+    setTimeout(ready, 5000);
+  }
+  function ready() {
+    show('<p style="margin: 0 0 8px">your results are ready!</p><button type="button" class="link" data-view>view them now</button>');
+    box.querySelector('[data-view]').addEventListener('click', gate);
+  }
+  function gate() {
+    show('<p style="margin: 0 0 6px">fill in your email and password to see them</p>' +
+      '<input class="box" type="text" readonly autocomplete="off" placeholder="email" aria-label="email">' +
+      '<input class="box" type="text" readonly autocomplete="off" placeholder="password" aria-label="password">');
+    [].forEach.call(box.querySelectorAll('.box'), function (field) {
+      field.addEventListener('focus', no);
+      field.addEventListener('click', no);
+    });
+  }
+  function no() {
+    show('<p style="margin: 0; padding: 24px 0; font-size: 22px">just. no.</p>');
+  }
+})();
+</script>
