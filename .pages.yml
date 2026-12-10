@@ -39,20 +39,6 @@ content:
   fields:
   - *id001
   - *id002
-- name: languages
-  label: languages
-  type: file
-  path: languages.md
-  fields:
-  - *id001
-  - *id002
-- name: shelf
-  label: shelf
-  type: file
-  path: shelf.md
-  fields:
-  - *id001
-  - *id002
 - name: made
   label: things I made
   type: file
