@@ -17,30 +17,27 @@ a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{
   h1 { font-size: 48px !important; }
   h2 { font-size: 28px !important; }
   header { margin-right: 0 !important; }
-  #slop-toggle { top: 16px !important; right: 16px !important; }
+  #slop [data-toggle] { top: 16px !important; right: 16px !important; }
 }
 </style>
 </head>
 <body>
 <div id="normal">
 <div style="min-height: 100vh; background: #FBF8EE; color: #1E1D1B; font-family: 'Literata', Georgia, serif; font-size: 19px; line-height: 1.6; box-sizing: border-box; padding: 120px 24px 48px">
-<div style="font-family: 'Literata', Georgia, serif; font-size: 16px; color: #1E1D1B">
-<a href="index.html" style="position: fixed; top: 24px; left: 28px; z-index: 5; font-size: 15px; color: #1E1D1B; text-decoration: none">Sander</a>
-</div>
 <div style="max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 72px">
 
-<h1 style="margin: 0; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; text-align: center">helo</h1>
+<h1 style="margin: 0; font-size: 80px; line-height: 1; font-weight: 400; letter-spacing: -0.02em; text-align: center; height: 402px"><br>helo</h1>
 
 <section style="display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400">what am I?</h2>
-<p style="margin: 0">still don’t exactly know, but don’t worry</p>
-<p style="margin: 0">this is written by me, not AI.</p>
+<p style="margin: 0">still don’t exactly know, but don’t worry, this is written by me, not <button type="button" data-toggle aria-label="AI: show the AI version" style="padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer">AI</button>&nbsp;(click for powerful ai version)</p>
+
 </section>
 
 <section style="display: flex; flex-direction: column; gap: 20px">
-<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400">a bit more about me</h2>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0">My name is Sander. Like most, I am trying to learn about myself and the many other things the world has to offer.</p>
+<h2 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 400">a bit more about me<br><br></h2>
+<div style="margin: 0; height: 214px"><br><br><ul><li>name: sander<br></li><li>race: sometimes white<br></li><li>interests: seemesly random, right now:&nbsp;<br>backend developing, design, Daoism.&nbsp;<u>more</u><br></li></ul><span><br></span></div><div style="display: flex; flex-direction: column; gap: 16px">
+
 <p style="margin: 8px 0 0">I have many interests, where I explore to do some unique creative work, whatever it might be:</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <span style="padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); font-size: 17px">videos</span>
@@ -147,20 +144,16 @@ a{color:#2B4C7E;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{
 </footer>
 
 </div>
+<button type="button" data-toggle style="position: fixed; top: 164px; right: 64px; z-index: 20; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.12); color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; cursor: pointer">✨ take me back</button>
 </div>
 </div>
-<button type="button" id="slop-toggle" style="position: fixed; top: 164px; right: 64px; z-index: 20; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(30, 29, 27, 0.2); background: #FBF8EE; color: #5E5A53; font-family: 'Literata', Georgia, serif; font-size: 14px; cursor: pointer">ai slop version</button>
 <script>
-const looks = [{"label": "ai slop version", "bg": "#FBF8EE", "color": "#5E5A53", "border": "rgba(30, 29, 27, 0.2)", "font": "'Literata', Georgia, serif"}, {"label": "\u2728 take me back", "bg": "rgba(255, 255, 255, 0.12)", "color": "#FFFFFF", "border": "rgba(255, 255, 255, 0.3)", "font": "'Inter', system-ui, sans-serif"}];
-const btn = document.getElementById('slop-toggle');
-btn.addEventListener('click', () => {
-  const slopBox = document.getElementById('slop');
-  slopBox.hidden = !slopBox.hidden;
-  document.getElementById('normal').hidden = !slopBox.hidden;
-  const l = looks[slopBox.hidden ? 0 : 1];
-  btn.textContent = l.label;
-  Object.assign(btn.style, { background: l.bg, color: l.color, borderColor: l.border, fontFamily: l.font });
-});
+document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+  const slop = document.getElementById('slop');
+  slop.hidden = !slop.hidden;
+  document.getElementById('normal').hidden = !slop.hidden;
+  window.scrollTo(0, 0);
+}));
 </script>
 </body>
 </html>
